@@ -1,3 +1,8 @@
+﻿oblast;otazka;odpoved;body 0-5 (prazdne = nepocita sa)
+eco;1. Myslíte si, že je vo Vašom regióne dostatok pracovných príležitostí?;4;3.75
+eco;1. Myslíte si, že je vo Vašom regióne dostatok pracovných príležitostí?;5;5.0
+eco;10. Poznáte vo svojom regióne úspešné miestne podniky alebo podnikateľov?;Nie;0.0
+eco;10. Poznáte vo svojom regióne úspešné miestne podniky alebo podnikateľov?;Áno;5.0
 eco;11. Všimli ste si v posledných rokoch nové investície vo Vašom regióne?;2;1.25
 eco;12. Ako hodnotíte rozvoj verejnej infraštruktúry (cesty, verejné priestory, športoviská, kultúrne zariadenia)?;2;1.25
 eco;12. Ako hodnotíte rozvoj verejnej infraštruktúry (cesty, verejné priestory, športoviská, kultúrne zariadenia)?;5;5.0
