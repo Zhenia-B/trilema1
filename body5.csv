@@ -1,0 +1,86 @@
+eco;11. Všimli ste si v posledných rokoch nové investície vo Vašom regióne?;2;1.25
+eco;12. Ako hodnotíte rozvoj verejnej infraštruktúry (cesty, verejné priestory, športoviská, kultúrne zariadenia)?;2;1.25
+eco;12. Ako hodnotíte rozvoj verejnej infraštruktúry (cesty, verejné priestory, športoviská, kultúrne zariadenia)?;5;5.0
+eco;13. Máte pocit, že sa región ekonomicky rozvíja?;2;1.25
+eco;13. Máte pocit, že sa región ekonomicky rozvíja?;4;3.75
+eco;14. Myslíte si, že miestna samospráva podporuje ekonomický rozvoj regiónu?;1;0.0
+eco;14. Myslíte si, že miestna samospráva podporuje ekonomický rozvoj regiónu?;3;2.5
+eco;15. Vidíte vo svojom regióne nové investičné projekty?;Občas;2.5
+eco;16. Ako hodnotíte celkovú ekonomickú situáciu vo Vašom regióne?;1;0.0
+eco;16. Ako hodnotíte celkovú ekonomickú situáciu vo Vašom regióne?;4;3.75
+eco;17. Myslíte si, že životná úroveň obyvateľov sa zlepšuje?;4;3.75
+eco;18. Odporučili by ste mladým ľuďom zostať žiť a pracovať vo Vašom regióne?;3;2.5
+eco;18. Odporučili by ste mladým ľuďom zostať žiť a pracovať vo Vašom regióne?;4;3.75
+eco;2. Ako hodnotíte kvalitu pracovných miest v regióne?;4;3.75
+eco;3. Majú podľa Vás mladí ľudia možnosť nájsť si v regióne dobré zamestnanie?;2;1.25
+eco;3. Majú podľa Vás mladí ľudia možnosť nájsť si v regióne dobré zamestnanie?;3;2.5
+eco;4. Ako hodnotíte možnosti profesijného rastu vo Vašom regióne?;4;3.75
+eco;5. Keby ste stáli pred rozhodnutím, či zostať v regióne pracovať, alebo nie, čo by ste si vybrali?;Skôr áno;4.0
+eco;5. Keby ste stáli pred rozhodnutím, či zostať v regióne pracovať, alebo nie, čo by ste si vybrali?;Určite áno;5.0
+eco;6. Všimli ste si počas posledných troch rokov vznik nových firiem alebo prevádzok?;2;1.25
+eco;7. Myslíte si, že región vytvára priaznivé podmienky pre podnikanie?;4;3.75
+eco;7. Myslíte si, že región vytvára priaznivé podmienky pre podnikanie?;5;5.0
+eco;8. Ako hodnotíte ponuku miestnych výrobkov a služieb?;3;2.5
+eco;9. Nakupujete prednostne výrobky alebo služby od miestnych podnikateľov?;Zriedka;
+eco;9. Nakupujete prednostne výrobky alebo služby od miestnych podnikateľov?;Často;
+env;Ako hodnotíte celkový stav životného prostredia vo Vašom regióne?;2;1.25
+env;Ako hodnotíte celkový stav životného prostredia vo Vašom regióne?;3;2.5
+env;Ako hodnotíte environmentálne vzdelávanie na školách?;2;1.25
+env;Ako hodnotíte environmentálne vzdelávanie na školách?;4;3.75
+env;Ako hodnotíte kvalitu ovzdušia vo Vašom regióne?;2;1.25
+env;Ako hodnotíte kvalitu ovzdušia vo Vašom regióne?;4;3.75
+env;Ako hodnotíte kvalitu zelene (parky, lesy, aleje, verejná zeleň)?;4;3.75
+env;Ako hodnotíte smerovanie regiónu z pohľadu ochrany životného prostredia?;2;1.25
+env;Ako hodnotíte čistotu verejných priestranstiev vo Vašej obci alebo meste?;3;2.5
+env;Ako hodnotíte čistotu verejných priestranstiev vo Vašej obci alebo meste?;4;3.75
+env;Je vo Vašej obci zabezpečené triedenie odpadu?;Len v obmedzenom rozsahu;
+env;Je vo Vašej obci zabezpečené triedenie odpadu?;Nie;0.0
+env;Myslíte si, že miestna samospráva dostatočne informuje občanov o environmentálnych aktivitách?;3;2.5
+env;Myslíte si, že obec alebo mesto podporuje úsporu energie?;4;3.75
+env;Myslíte si, že obyvatelia regiónu sa správajú zodpovedne voči životnému prostrediu?;3;2.5
+env;Myslíte si, že obyvatelia regiónu sa správajú zodpovedne voči životnému prostrediu?;4;3.75
+env;Máte vo svojom okolí dostatok oddychových prírodných lokalít?;áno;5.0
+env;Odporučili by ste svoj región ako zdravé miesto na život?;3;2.5
+env;Odporučili by ste svoj región ako zdravé miesto na život?;4;3.75
+env;Poznáte vo svojom regióne organizácie alebo iniciatívy venujúce sa ochrane životného prostredia?;nie;0.0
+env;Ste spokojný/-á s počtom zberných miest na triedený odpad?;2;1.25
+env;Ste spokojný/-á s počtom zberných miest na triedený odpad?;3;2.5
+env;Triedite doma odpad?;Vždy;
+env;Triedite doma odpad?;Zriedka;
+env;Všimli ste si počas posledných rokov zlepšenie v oblasti nakladania s odpadmi?;2;1.25
+env;Všimli ste si počas posledných rokov zlepšenie v oblasti nakladania s odpadmi?;4;3.75
+env;Všimli ste si využívanie obnoviteľných zdrojov energie vo Vašom regióne (solárne panely, tepelné čerpadlá, biomasa a pod.)?;áno;5.0
+env;Všimli ste si výsadbu nových stromov alebo obnovu zelene počas posledných troch rokov?;Len výnimočne;
+env;Všimli ste si výsadbu nových stromov alebo obnovu zelene počas posledných troch rokov?;Nie;0.0
+env;Zúčastnili ste sa niekedy environmentálnej aktivity?;Separovanie odpadu, Nikdy;
+env;Zúčastnili ste sa niekedy environmentálnej aktivity?;Upratovanie prírody, Environmentálne podujatia;
+soc;Ako hodnotíte komunikáciu miestnej samosprávy s občanmi?;4;3.75
+soc;Ako hodnotíte komunikáciu miestnej samosprávy s občanmi?;5;5.0
+soc;Ako hodnotíte komunitný život vo Vašom regióne? 1 – veľmi slabý 5 – výborný;2;1.25
+soc;Ako hodnotíte komunitný život vo Vašom regióne? 1 – veľmi slabý 5 – výborný;3;2.5
+soc;Ako hodnotíte kvalitu života vo Vašom regióne?;2;1.25
+soc;Ako hodnotíte kvalitu života vo Vašom regióne?;3;2.5
+soc;Ako hodnotíte spoluprácu medzi školami, podnikateľmi, občianskymi združeniami a samosprávou?;4;3.75
+soc;Ako hodnotíte vzťahy medzi obyvateľmi?;2;1.25
+soc;Ako často sa vo Vašej obci alebo meste organizujú spoločenské, kultúrne alebo komunitné podujatia?;Občas;2.5
+soc;Ako často sa vo Vašej obci alebo meste organizujú spoločenské, kultúrne alebo komunitné podujatia?;Zriedka;
+soc;Cítite sa vo svojom regióne bezpečne?;2;1.25
+soc;Dôverujete miestnej samospráve?;3;2.5
+soc;Dôverujete miestnej samospráve?;4;3.75
+soc;Myslíte si, že mladí ľudia chcú zostať žiť vo Vašom regióne?;3;2.5
+soc;Myslíte si, že mladí ľudia chcú zostať žiť vo Vašom regióne?;4;3.75
+soc;Myslíte si, že obyvatelia sa zaujímajú o dianie vo svojom regióne?;3;2.5
+soc;Myslíte si, že obyvatelia sa zaujímajú o dianie vo svojom regióne?;4;3.75
+soc;Myslíte si, že ľudia sú ochotní pomôcť susedom alebo komunite v prípade potreby?;3;2.5
+soc;Myslíte si, že ľudia sú ochotní pomôcť susedom alebo komunite v prípade potreby?;4;3.75
+soc;Má región dostatok voľnočasových aktivít pre deti a mladých ľudí?;3;2.5
+soc;Má región dostatok voľnočasových aktivít pre deti a mladých ľudí?;4;3.75
+soc;Má, podľa Vás. mládež dostatok možností zapojiť sa do spoločenského života?;2;1.25
+soc;Máte možnosť zapojiť sa do rozhodovania o miestnych záležitostiach?;3;2.5
+soc;Odporučili by ste svoj región ako dobré miesto na život?;3;2.5
+soc;Podporuje región mladých ľudí pri štúdiu, podnikaní alebo rozvoji ich talentu?;3;2.5
+soc;Podporuje región mladých ľudí pri štúdiu, podnikaní alebo rozvoji ich talentu?;5;5.0
+soc;Poznáte vo svojom okolí aktívnych ľudí alebo organizácie, ktoré zlepšujú život v regióne?;Nie;0.0
+soc;Poznáte vo svojom okolí aktívnych ľudí alebo organizácie, ktoré zlepšujú život v regióne?;Áno (uveďte príklady);5.0
+soc;Zúčastňujete sa komunitných alebo kultúrnych podujatí?;Pravidelne;
+soc;Zúčastňujete sa komunitných alebo kultúrnych podujatí?;Výnimočne;

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="60">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trilema regiónu</title>
+
+    <style>
+        :root {
+            --bg: #f3f1ea;
+            --card: #fff;
+            --ink: #17231d;
+            --mute: #66736b;
+            --eco: #6b5bd2;
+            --env: #3f8f55;
+            --soc: #d07a2d;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.5 system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 960px;
+            margin: auto;
+            padding: 32px 16px;
+        }
+
+        h1 { font-size: 34px; margin: 0; }
+        p { color: var(--mute); }
+
+        select {
+            font: inherit;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #cfd3cc;
+            background: var(--card);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 18px #0000000d;
+        }
+
+        .card b {
+            display: block;
+            font-size: 38px;
+        }
+
+        svg { width: 100%; display: block; }
+        text { font: 13px system-ui; fill: var(--ink); }
+        .scroll { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 7px 8px;
+            border-bottom: 1px solid #e4e6e0;
+            text-align: right;
+        }
+
+        td:first-child, th:first-child { text-align: left; }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Trilema regiónu</h1>
+        <p>Aktualizované: 2026-12-05</p>
+
+        <select id="s" aria-label="Územie"></select>
+        <div class="grid" id="k"></div>
+
+        <div class="card">
+            <svg id="t" viewBox="0 0 600 470"></svg>
+            <p id="info"></p>
+        </div>
+
+        <h2>Kto odpovedal</h2>
+        <div id="d"></div>
+
+        <h2>Všetky obce a mestá</h2>
+        <div class="card scroll" id="all"></div>
+
+        <h2>História</h2>
+        <div class="card">
+            <svg id="h" viewBox="0 0 600 260"></svg>
+        </div>
+    </main>
+
+    <script>
+        const D = [
+            {
+                "name": "Celý región",
+                "v": [2.84, 2.63, 2.66],
+                "n": [2, 2, 2],
+                "regional": [],
+                "history": [["2026-12-05", 2.84, 2.63, 2.66]],
+                "small": true,
+                "demo": {
+                    "Vek": [
+                        ["do 18 rokov", 2, 1, 1],
+                        ["18 – 25 rokov", 0, 1, 0],
+                        ["26 – 40 rokov", 0, 0, 1]
+                    ],
+                    "Postavenie": [
+                        ["Dôchodca", 1, 0, 1],
+                        ["Podnikateľ", 1, 0, 0],
+                        ["Študent", 0, 0, 1]
+                    ],
+                    "Ako dlho žije v regióne": [
+                        ["Menej ako 3 roky", 1, 0, 1],
+                        ["3 – 10 rokov", 1, 0, 1]
+                    ]
+                }
+            },
+            {
+                "name": "1212",
+                "v": [null, 2.63, 2.5],
+                "n": [0, 0, 1],
+                "regional": ["Životné prostredie"],
+                "history": [["2026-12-05", null, 2.63, 2.5]],
+                "small": true,
+                "demo": {
+                    "Vek": [["do 18 rokov", 0, 0, 1]],
+                    "Postavenie": [["Študent", 0, 0, 1]],
+                    "Ako dlho žije v regióne": [
+                        ["Menej ako 3 roky", 0, 0, 1]
+                    ]
+                }
+            },
+            {
+                "name": "banska bystrica",
+                "v": [2.65, 2.63, null],
+                "n": [1, 0, 0],
+                "regional": ["Životné prostredie"],
+                "history": [["2026-12-05", 2.65, 2.63, null]],
+                "small": true,
+                "demo": {
+                    "Vek": [["do 18 rokov", 1, 0, 0]],
+                    "Postavenie": [["Podnikateľ", 1, 0, 0]],
+                    "Ako dlho žije v regióne": [
+                        ["3 – 10 rokov", 1, 0, 0]
+                    ]
+                }
+            },
+            {
+                "name": "zvolen",
+                "v": [3.03, 2.63, 2.81],
+                "n": [1, 0, 1],
+                "regional": ["Životné prostredie"],
+                "history": [["2026-12-05", 3.03, 2.63, 2.81]],
+                "small": true,
+                "demo": {
+                    "Vek": [
+                        ["do 18 rokov", 1, 0, 0],
+                        ["26 – 40 rokov", 0, 0, 1]
+                    ],
+                    "Postavenie": [["Dôchodca", 1, 0, 1]],
+                    "Ako dlho žije v regióne": [
+                        ["Menej ako 3 roky", 1, 0, 0],
+                        ["3 – 10 rokov", 0, 0, 1]
+                    ]
+                }
+            }
+        ];
+
+        const L = [
+            "Ekonomika",
+            "Životné prostredie",
+            "Spoločnosť"
+        ];
+
+        const K = ["--eco", "--env", "--soc"].map(
+            c => "var(" + c + ")"
+        );
+
+        const $ = id => document.getElementById(id);
+        const s = $("s");
+
+        function el(parent, name, attrs, text) {
+            const e = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                name
+            );
+
+            for (const k in attrs) {
+                e.setAttribute(k, attrs[k]);
+            }
+
+            if (text !== undefined) {
+                e.textContent = text;
+            }
+
+            parent.appendChild(e);
+        }
+
+        const pt = (i, v) => {
+            const a = [-90, 30, 150][i] * Math.PI / 180;
+
+            return [
+                300 + Math.cos(a) * 40 * v,
+                260 + Math.sin(a) * 40 * v
+            ];
+        };
+
+        const f = v => v === null ? "–" : v.toFixed(2);
+
+        // Vytvorenie HTML tabuliek
+        function table(parent, head, rows) {
+            const t = document.createElement("table");
+
+            [head, ...rows].forEach((r, i) => {
+                const tr = t.insertRow();
+
+                r.forEach(c => {
+                    const x = document.createElement(i ? "td" : "th");
+                    x.textContent = c;
+                    tr.appendChild(x);
+                });
+            });
+
+            parent.appendChild(t);
+        }
+
+        function draw() {
+            const d = D[s.value];
+            const t = $("t");
+            const h = $("h");
+            const k = $("k");
+            const dm = $("d");
+
+            t.textContent = "";
+            h.textContent = "";
+            k.textContent = "";
+            dm.textContent = "";
+
+            // Výpočet priemeru a vyváženosti
+            const full = d.v.every(v => v !== null);
+
+            const mean = full
+                ? d.v.reduce((a, b) => a + b) / 3
+                : null;
+
+            const bal = full
+                ? 5 - (Math.max(...d.v) - Math.min(...d.v))
+                : null;
+
+            [...L, "Celkový index"].forEach((n, i) => {
+                const c = document.createElement("div");
+                c.className = "card";
+                c.textContent = n + " (0–5)";
+
+                const b = document.createElement("b");
+                b.textContent = f(i < 3 ? d.v[i] : mean);
+                b.style.color = K[i] || "var(--ink)";
+
+                c.appendChild(b);
+                k.appendChild(c);
+            });
+
+            // Trojuholníkový graf
+            [1, 2, 3, 4, 5].forEach(r => {
+                el(t, "polygon", {
+                    points: [0, 1, 2].map(i => pt(i, r)).join(" "),
+                    fill: "none",
+                    stroke: "#d9ddd6"
+                });
+            });
+
+            if (full) {
+                el(t, "polygon", {
+                    points: d.v.map((v, i) => pt(i, v)).join(" "),
+                    fill: "#3f8f5540",
+                    stroke: "#2f6b45",
+                    "stroke-width": 3
+                });
+            }
+
+            d.v.forEach((v, i) => {
+                const q = pt(i, 5);
+
+                el(t, "line", {
+                    x1: 300,
+                    y1: 260,
+                    x2: q[0],
+                    y2: q[1],
+                    stroke: "#d9ddd6"
+                });
+
+                if (v !== null) {
+                    const p = pt(i, v);
+
+                    el(t, "circle", {
+                        cx: p[0],
+                        cy: p[1],
+                        r: 6,
+                        style: "fill:" + K[i]
+                    });
+                }
+
+                el(
+                    t,
+                    "text",
+                    {
+                        x: q[0],
+                        y: i ? q[1] + 26 : q[1] - 18,
+                        "text-anchor": "middle"
+                    },
+                    L[i] + " " + f(v)
+                );
+            });
+
+            for (const name in d.demo) {
+                const c = document.createElement("div");
+                c.className = "card scroll";
+                c.style.marginBottom = "14px";
+
+                const title = document.createElement("h3");
+                title.textContent = name;
+                c.appendChild(title);
+
+                if (d.demo[name].length) {
+                    table(c, ["Skupina", ...L], d.demo[name]);
+                } else {
+                    c.append("Žiadne údaje");
+                }
+
+                dm.appendChild(c);
+            }
+
+            // Informácie o regióne
+            $("info").textContent =
+                "Vyváženosť: " + f(bal) +
+                " | Počet odpovedí: " + d.n.join(" / ") +
+                (d.regional.length
+                    ? " | Za celý región: " + d.regional.join(", ")
+                    : "") +
+                (d.small
+                    ? " | Pozor: veľmi málo odpovedí"
+                    : "");
+
+            // Historický graf
+            [0, 1, 2, 3, 4, 5].forEach(v => {
+                const y = 210 - v * 36;
+
+                el(h, "line", {
+                    x1: 40,
+                    x2: 580,
+                    y1: y,
+                    y2: y,
+                    stroke: "#d9ddd6"
+                });
+
+                el(h, "text", {
+                    x: 8,
+                    y: y + 4
+                }, v);
+            });
+
+            const N = d.history.length;
+            const x = j => N < 2 ? 310 : 40 + 540 * j / (N - 1);
+
+            [0, 1, 2].forEach(i => {
+                const p = d.history
+                    .map((r, j) =>
+                        r[i + 1] === null
+                            ? null
+                            : [x(j), 210 - r[i + 1] * 36]
+                    )
+                    .filter(Boolean);
+
+                el(h, "polyline", {
+                    points: p.join(" "),
+                    fill: "none",
+                    "stroke-width": 3,
+                    style: "stroke:" + K[i]
+                });
+
+                p.forEach(c => {
+                    el(h, "circle", {
+                        cx: c[0],
+                        cy: c[1],
+                        r: 4,
+                        style: "fill:" + K[i]
+                    });
+                });
+
+                el(h, "text", {
+                    x: 40 + i * 190,
+                    y: 252,
+                    style: "fill:" + K[i]
+                }, "● " + L[i]);
+            });
+
+            el(h, "text", {
+                x: 40,
+                y: 230
+            }, d.history[0][0]);
+
+            if (N > 1) {
+                el(h, "text", {
+                    x: 580,
+                    y: 230,
+                    "text-anchor": "end"
+                }, d.history[N - 1][0]);
+            }
+        }
+
+        D.forEach((d, i) => {
+            s.add(new Option(d.name, i));
+        });
+
+        table(
+            $("all"),
+            [
+                "Obec / mesto",
+                ...L.map(l => l + " (0–5)"),
+                ...L.map(l => "Počet: " + l)
+            ],
+            D.map(d => [
+                d.name,
+                ...d.v.map((v, i) =>
+                    f(v) + (d.regional.includes(L[i]) ? " *" : "")
+                ),
+                ...d.n
+            ])
+        );
+
+        $("all").append(
+            "* hodnota za celý región (formulár nemá otázku o obci)"
+        );
+
+        try {
+            const j = D.findIndex(
+                d => d.name === decodeURIComponent(location.hash.slice(1))
+            );
+
+            if (j >= 0) {
+                s.value = j;
+            }
+        } catch (e) {}
+
+        // Zmena vybraného regiónu
+        s.onchange = () => {
+            location.hash = encodeURIComponent(D[s.value].name);
+            draw();
+        };
+
+        draw();
+    </script>
+</body>
+</html>
